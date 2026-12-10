@@ -1,0 +1,25 @@
+# Kubernetes troubleshooting
+
+Trang này liệt kê hướng dẫn chẩn đoán lỗi Kubernetes. Tài liệu mới dùng [mẫu troubleshooting](../../templates/troubleshooting.md); sự cố thực tế theo từng lần xảy ra được ghi trong [incidents](../../incidents/).
+
+## Hướng dẫn chẩn đoán
+
+- [Pod CrashLoopBackOff](./pod-crashloopbackoff.md) — container khởi động rồi thoát liên tục.
+- [Pod ImagePullBackOff](./pod-imagepullbackoff.md) — không tải được image từ registry.
+- [Node NotReady](./node-notready.md) — node không sẵn sàng để chạy workload.
+- [Pod Pending](./pod-pending.md) — scheduler chưa thể gán Pod vào node hoặc Pod chưa thể khởi chạy.
+
+## Incident tham khảo
+
+- [INC-2026-001: Shoot worker reconcile failed](../../incidents/2026/INC-2026-001.md) — Worker Machine không kết nối được tới LB Internal.
+
+## Thu thập thông tin ban đầu
+
+```bash
+kubectl config current-context
+kubectl get nodes -o wide
+kubectl get pods -A -o wide
+kubectl get events -A --sort-by=.metadata.creationTimestamp
+```
+
+Trước khi chạy lệnh có thể thay đổi tài nguyên, hãy xác minh context và namespace. Dùng `-n <namespace>` cho một namespace cụ thể; tránh chia sẻ output có thể chứa thông tin nội bộ.
