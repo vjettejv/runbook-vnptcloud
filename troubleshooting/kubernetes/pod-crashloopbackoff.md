@@ -26,7 +26,7 @@ kubectl logs <pod> -n <namespace> -c <container> --previous --tail=100
 - **Ứng dụng thoát do lỗi:** xem log, `command`/`args`, biến môi trường và cấu hình ứng dụng.
 - **Thiếu hoặc sai ConfigMap/Secret:** xác minh tên, key và mount/env reference. Không in giá trị Secret vào terminal hoặc chia sẻ log có chứa bí mật.
 - **Probe không phù hợp:** kiểm tra `startupProbe`, `livenessProbe` và `readinessProbe`, gồm path/port, thời gian khởi động, `initialDelaySeconds`, `timeoutSeconds` và `failureThreshold`.
-- **Bị OOMKilled:** kiểm tra `lastState`, giới hạn memory và mức sử dụng bộ nhớ. Đối chiếu với [Pod Pending](./pod-pending.md) nếu thay đổi request/limit khiến scheduler không xếp được Pod.
+- **Bị OOMKilled:** kiểm tra `lastState` (`Last State: Terminated`, `Reason: OOMKilled`, `Exit Code: 137` trong `kubectl describe pod`), giới hạn memory (`resources.limits.memory`) và mức sử dụng bộ nhớ (`kubectl top pod`). Đối chiếu với [Pod Pending](./pod-pending.md) nếu thay đổi request/limit khiến scheduler không xếp được Pod. Tham khảo: [INC-2026-008](../../incidents/2026/INC-2026-008.md).
 - **Thiếu quyền hoặc dependency:** kiểm tra log, `securityContext`, volume mount và dịch vụ phụ thuộc.
 
 ## 4. Xác nhận sau khi sửa

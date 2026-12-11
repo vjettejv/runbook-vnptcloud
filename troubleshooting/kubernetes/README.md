@@ -8,10 +8,13 @@ Trang này liệt kê hướng dẫn chẩn đoán lỗi Kubernetes. Tài liệu
 - [Pod ImagePullBackOff](./pod-imagepullbackoff.md) — không tải được image từ registry.
 - [Node NotReady](./node-notready.md) — node không sẵn sàng để chạy workload.
 - [Pod Pending](./pod-pending.md) — scheduler chưa thể gán Pod vào node hoặc Pod chưa thể khởi chạy.
+- [Node DiskPressure](./node-diskpressure.md) — node thiếu `ephemeral-storage` khiến Pod bị evict.
 
 ## Incident tham khảo
 
 - [INC-2026-001: Shoot worker reconcile failed](../../incidents/2026/INC-2026-001.md) — Worker Machine không kết nối được tới LB Internal.
+- [INC-2026-005: KubeletDiskPressure trên worker-07](../../incidents/2026/INC-2026-005.md) — Pod `checkout-worker` bật `DEBUG` làm đầy `/var/lib/containerd`.
+- [INC-2026-008: KubePodCrashLooping trên payment-api](../../incidents/2026/INC-2026-008.md) — Container bị `OOMKilled` ở ngưỡng `512Mi`.
 
 ## Thu thập thông tin ban đầu
 

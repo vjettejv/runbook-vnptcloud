@@ -5,6 +5,8 @@ Khu vực này lưu các lỗi thường gặp, triệu chứng, nguyên nhân v
 ## Danh mục
 
 - [Kubernetes](./kubernetes/README.md) — hướng dẫn chẩn đoán lỗi Kubernetes.
+- [Linux](./linux/README.md) — hướng dẫn chẩn đoán lỗi hệ điều hành Linux.
+- [PostgreSQL](./postgresql/README.md) — hướng dẫn chẩn đoán lỗi PostgreSQL.
 
 ## Tạo tài liệu mới
 
