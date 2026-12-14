@@ -1,5 +1,15 @@
 # PostgreSQL Locks & Long-Running Queries
 
+## Thống kê kết nối theo `state` và `wait_event_type`
+
+```sql
+SELECT state, wait_event_type, count(*)
+FROM pg_stat_activity
+GROUP BY 1, 2;
+```
+
+`[ĐỌC]` Giúp phát hiện nhanh tình trạng nghẽn `Lock` (khi cột `wait_event_type = 'Lock'` có số lượng cao bất thường) so với chờ `Client` hoặc `IO`.
+
 ## Tìm các query đang chạy lâu
 
 ```sql

@@ -15,6 +15,7 @@ Trang này liệt kê hướng dẫn chẩn đoán lỗi Kubernetes. Tài liệu
 - [INC-2026-001: Shoot worker reconcile failed](../../incidents/2026/INC-2026-001.md) — Worker Machine không kết nối được tới LB Internal.
 - [INC-2026-005: KubeletDiskPressure trên worker-07](../../incidents/2026/INC-2026-005.md) — Pod `checkout-worker` bật `DEBUG` làm đầy `/var/lib/containerd`.
 - [INC-2026-008: KubePodCrashLooping trên payment-api](../../incidents/2026/INC-2026-008.md) — Container bị `OOMKilled` ở ngưỡng `512Mi`.
+- [INC-2026-010: NodeDiskPressure trên k8s-worker-04](../../incidents/2026/INC-2026-010.md) — Đầy `containerd` `overlayfs` và `/var/log/pods` (`91%`).
 
 ## Thu thập thông tin ban đầu
 

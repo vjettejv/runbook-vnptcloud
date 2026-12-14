@@ -26,3 +26,28 @@ Các câu lệnh kiểm tra và giải phóng dung lượng trên Kubernetes Wor
 - **Ý nghĩa kết quả:** In ra danh sách các image đã bị xóa và giải phóng dung lượng ổ đĩa.
 - **Ví dụ áp dụng thực tế:** Chạy trên `worker-07` giúp giảm dung lượng `/var/lib/containerd` từ `96%` xuống `61%`.
 - **Mức độ rủi ro và lưu ý:** **Trung bình** — Không ảnh hưởng đến container đang chạy, nhưng các Pod mới sau này nếu cần lại image cũ sẽ phải pull lại từ registry.
+
+---
+
+## 3. Kiểm tra nhanh condition `DiskPressure` (`jsonpath`)
+
+- **Mục đích sử dụng:** Kiểm tra nhanh trạng thái `DiskPressure` (`True` / `False`) của một node mà không cần đọc toàn bộ output `describe node`.
+- **Câu lệnh và tham số:**
+  ```bash
+  kubectl get node <node-name> -o jsonpath='{.status.conditions[?(@.type=="DiskPressure")].status}'
+  ```
+- **Ý nghĩa kết quả:** Trả về `False` khi node đã hết áp lực ổ đĩa; `True` khi vẫn đang bị `DiskPressure`.
+- **Mức độ rủi ro và lưu ý:** **An toàn (Chỉ đọc)**.
+
+---
+
+## 4. Liệt kê và xóa Pod `Evicted` trên một node
+
+- **Mục đích sử dụng:** Tìm và dọn dẹp các Pod bị `Evicted` trên node sau khi đã xử lý xong `DiskPressure`.
+- **Câu lệnh và tham số:**
+  ```bash
+  kubectl get pods -A --field-selector spec.nodeName=<node-name> | grep Evicted
+  kubectl delete pod <pod-name> -n <namespace>
+  ```
+- **Ý nghĩa kết quả:** Xóa các bản ghi Pod đã chết để danh sách Pod sạch sẽ.
+- **Mức độ rủi ro và lưu ý:** **Thấp (Thay đổi)** — Chỉ xóa các Pod ở trạng thái `Evicted` sau khi đã kiểm tra nguyên nhân và xác nhận Pod mới đã chạy thay thế.

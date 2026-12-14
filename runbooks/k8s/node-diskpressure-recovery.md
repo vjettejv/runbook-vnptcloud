@@ -38,6 +38,7 @@ Nếu kết quả không khớp kỳ vọng, dừng lại và xem mục 5.
 | 2 | `[THAY ĐỔI]` Chạy `kubectl rollout restart deploy/<name> -n <ns>` (nếu workload đang phình log) | Pod mới khởi tạo trên node khác, giải phóng file log pod cũ | Đảm bảo deployment có đủ replica và health check ổn định |
 | 3 | `[THAY ĐỔI]` Chạy `crictl rmi --prune` trên node | Xóa các image không còn container sử dụng, `df -h` giảm xuống mức an toàn | Không ảnh hưởng container đang chạy; Pod mới sau này sẽ phải pull lại image cũ nếu cần |
 | 4 | `[THAY ĐỔI]` Chạy `kubectl uncordon <node>` | Node trở lại trạng thái `Ready` bình thường | Chỉ chạy khi `df -h` đã dưới ngưỡng an toàn và `DiskPressure=False` |
+| 5 | `[THAY ĐỔI]` Xóa các Pod ở trạng thái `Evicted`: `kubectl delete pod <pod> -n <namespace>` | Dọn sạch Pod `Evicted` trên node | Chỉ xóa sau khi xác nhận controller đã tạo Pod thay thế hoặc Pod không còn cần giữ để debug |
 
 Thực hiện tuần tự, xác nhận kết quả của từng bước trước khi sang bước tiếp theo.
 
@@ -62,5 +63,5 @@ Thực hiện tuần tự, xác nhận kết quả của từng bước trước
 ## 8. Liên quan
 
 - **Troubleshooting:** [node-diskpressure.md](../../troubleshooting/kubernetes/node-diskpressure.md)
-- **Incident đã áp dụng:** [INC-2026-005](../../incidents/2026/INC-2026-005.md)
+- **Incident đã áp dụng:** [INC-2026-005](../../incidents/2026/INC-2026-005.md) | [INC-2026-010](../../incidents/2026/INC-2026-010.md)
 - **Commands:** [node-disk-pressure.md](../../commands/k8s/node-disk-pressure.md)

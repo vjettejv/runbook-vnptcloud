@@ -30,8 +30,9 @@
 | # | Bước kiểm tra | Kết quả bình thường | Kết quả bất thường và hướng tiếp theo |
 |---|---|---|---|
 | 1 | `[ĐỌC]` `kubectl describe node <node>` | `DiskPressure=False` | `DiskPressure=True` (`ephemeral-storage` thấp) → SSH vào node kiểm tra ổ đĩa |
-| 2 | `[ĐỌC]` `df -h /var/lib/containerd` (xem [disk.md](../../commands/linux/disk.md)) | Dung lượng sử dụng < 80% | Dung lượng > 85–95% → kiểm tra thư mục chiếm dung lượng lớn |
-| 3 | `[ĐỌC]` `du -sh /var/log/pods/* \| sort -hr \| head -n 10` | Không có thư mục pod nào phình to bất thường | Một pod chiếm hàng chục GB (ví dụ bật log `DEBUG`) → kiểm tra cấu hình log của workload |
+| 2 | `[ĐỌC]` `df -h /` hoặc `df -h /var/lib/containerd` (xem [disk.md](../../commands/linux/disk.md)) | Dung lượng sử dụng < 80% | Dung lượng > 85–95% → kiểm tra thư mục chiếm dung lượng lớn |
+| 3 | `[ĐỌC]` `du -sh /var/log/* /var/lib/containerd/* 2>/dev/null \| sort -hr \| head -n 5` | Không có thư mục nào phình to bất thường | `overlayfs` hoặc `/var/log/pods` chiếm hàng chục GB → kiểm tra image rác hoặc pod bật log `DEBUG` |
+| 4 | `[ĐỌC]` `kubectl get pods -A --field-selector spec.nodeName=<node> \| grep Evicted` | Không có Pod `Evicted` | Có Pod `Evicted` → tiến hành xử lý `DiskPressure` rồi dọn Pod `Evicted` sau khi hồi phục |
 
 ## 5. Root Cause
 
@@ -60,6 +61,6 @@
 
 ## 10. Liên quan
 
-- **Incident:** [INC-2026-005](../../incidents/2026/INC-2026-005.md)
+- **Incident:** [INC-2026-005](../../incidents/2026/INC-2026-005.md) | [INC-2026-010](../../incidents/2026/INC-2026-010.md)
 - **Runbook:** [node-diskpressure-recovery.md](../../runbooks/k8s/node-diskpressure-recovery.md)
 - **Commands:** [node-disk-pressure.md](../../commands/k8s/node-disk-pressure.md)
