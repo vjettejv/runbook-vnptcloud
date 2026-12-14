@@ -49,16 +49,8 @@ def clean_markdown(text: str) -> str:
 
 
 def build_file_cell(filepath: str) -> str:
-    """Build a clickable GitHub HYPERLINK formula when running in GitHub Actions."""
-    posix_path = Path(filepath).as_posix()
-    server = os.environ.get("GITHUB_SERVER_URL", "").strip()
-    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
-    branch = os.environ.get("GITHUB_REF_NAME", "").strip()
-    if server and repo and branch:
-        url = f"{server}/{repo}/blob/{branch}/{posix_path}"
-        label = Path(filepath).name
-        return f'=HYPERLINK("{url}", "{label}")'
-    return posix_path
+    """Return normalized POSIX path; clickable link is attached via Sheets API formatting."""
+    return Path(filepath).as_posix()
 
 
 def extract_section(body: str, heading_pattern: str) -> str:
@@ -192,7 +184,11 @@ def apply_sheet_formatting(spreadsheet: gspread.Spreadsheet, sheet: gspread.Work
                     }
                 }
             )
-        # Color-code Severity column (index 3)
+        # Color-code Severity column (index 3) and attach native clickable links to File column (index 7)
+        server = os.environ.get("GITHUB_SERVER_URL", "").strip()
+        repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+        branch = os.environ.get("GITHUB_REF_NAME", "").strip()
+
         for row_idx, row in enumerate(all_values[1:], start=1):
             sev = row[3].strip().lower() if len(row) > 3 else ""
             bg, fg = SEVERITY_COLORS.get(
@@ -213,6 +209,28 @@ def apply_sheet_formatting(spreadsheet: gspread.Spreadsheet, sheet: gspread.Work
                     }
                 }
             )
+
+            file_path = row[7].strip() if len(row) > 7 else ""
+            if server and repo and branch and file_path and not file_path.startswith("="):
+                url = f"{server}/{repo}/blob/{branch}/{file_path}"
+                requests.append(
+                    {
+                        "repeatCell": {
+                            "range": {"sheetId": sheet_id, "startRowIndex": row_idx, "endRowIndex": row_idx + 1, "startColumnIndex": 7, "endColumnIndex": 8},
+                            "cell": {
+                                "userEnteredFormat": {
+                                    "textFormat": {
+                                        "link": {"uri": url},
+                                        "foregroundColor": {"red": 0.067, "green": 0.333, "blue": 0.800},
+                                        "underline": True,
+                                        "fontSize": 10,
+                                    }
+                                }
+                            },
+                            "fields": "userEnteredFormat.textFormat",
+                        }
+                    }
+                )
 
     # Set column widths
     for idx, width in enumerate(COLUMN_WIDTHS):
