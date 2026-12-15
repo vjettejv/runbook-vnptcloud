@@ -59,5 +59,5 @@ Thực hiện tuần tự, xác nhận kết quả của từng bước trước
 ## 8. Liên quan
 
 - **Troubleshooting:** [too-many-connections.md](../../troubleshooting/postgresql/too-many-connections.md)
-- **Incident đã áp dụng:** [INC-2026-007](../../incidents/2026/INC-2026-007.md)
+- **Incident đã áp dụng:** [INC-2026-007](../../incidents/2026/INC-2026-007.md) | [INC-2026-013](../../incidents/2026/INC-2026-013.md)
 - **Commands:** [connections.md](../../commands/postgresql/connections.md)

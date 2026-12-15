@@ -57,6 +57,6 @@
 
 ## 10. Liên quan
 
-- **Incident:** [INC-2026-007](../../incidents/2026/INC-2026-007.md)
+- **Incident:** [INC-2026-007](../../incidents/2026/INC-2026-007.md) | [INC-2026-013](../../incidents/2026/INC-2026-013.md)
 - **Runbook:** [too-many-connections-recovery.md](../../runbooks/postgresql/too-many-connections-recovery.md)
 - **Commands:** [connections.md](../../commands/postgresql/connections.md)
